@@ -100,5 +100,22 @@ export default defineNuxtConfig({
       tridentZoneDistance: 1,
       timerDuration: 20
     }
-  }
+  },
+  app: {
+    head: {
+      title: 'AV Ethics Lab',
+      htmlAttrs: {
+        lang: 'en',
+      },
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/logo1.png' }
+      ],
+      meta: [
+        { 
+          name: 'description', 
+          content: 'AV Ethics Lab is a web-based interactive simulator for studying human ethical decision-making in autonomous vehicle scenarios through controlled moral dilemmas and behavioural analysis.'
+        }
+      ],
+    }
+  },
 } as any)

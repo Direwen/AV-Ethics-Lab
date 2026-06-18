@@ -1,0 +1,45 @@
+@startuml
+' High-level system architecture for AV-Ethics-Lab (no endpoints)
+skinparam componentStyle rectangle
+left to right direction
+
+actor User
+
+node "Browser" {
+  component "Nuxt.js Frontend\n(SSR / SPA)" as Frontend
+}
+
+node "Go Backend\n(go-server)" as Backend {
+  component "API Gateway / Services" as Services
+  component "Auth / Sessions (jwt)" as Auth
+  component "Scenario / Response / Template Services" as Domain
+  component "LLM Adapter" as LLMAdapter
+  component "Background Workers" as Workers
+}
+
+database "Postgres / DB" as DB
+cloud "LLM Cloud API\n(OpenAI / Anthropic / Azure, etc.)" as LLMCloud
+rectangle "Redis (planned)\nCache / Session Store" as Redis
+
+' Interaction flows (abstract - no endpoints)
+User --> Frontend : Use UI / run experiments
+Frontend --> Services : API calls (HTTPS)
+Services --> Auth : Authentication / session checks
+Services --> Domain : Business logic / orchestration
+Services --> Workers : Trigger background tasks
+Workers --> DB : Persist results / metrics
+Domain --> DB : Read / write domain data
+Auth --> DB : User / session data
+Services --> LLMAdapter : Request generation / scoring
+LLMAdapter --> LLMCloud : External LLM calls (HTTP)
+LLMCloud --> LLMAdapter : LLM responses
+Services --> Redis : Optional cache / session (planned)
+
+note bottom
+  - Frontend: `frontend/` (Nuxt)
+  - Backend: `go-server/` (Go)
+  - DB: persistent store (e.g., Postgres)
+  - Redis is planned for caching & sessions
+end note
+
+@enduml
